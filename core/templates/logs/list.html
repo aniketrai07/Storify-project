@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-6 rounded-3xl bg-white/5 border border-white/10 glass">
+  <h2 class="text-xl font-semibold mb-4">Activity Logs</h2>
+
+  <div class="space-y-2">
+    {% for l in logs %}
+      <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+        <div class="text-sm">{{ l.action }}</div>
+        <div class="text-xs text-slate-400 mt-1">{{ l.created_at }} • {{ l.user|default:"System" }}</div>
+      </div>
+    {% empty %}
+      <div class="text-slate-300">No logs yet.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

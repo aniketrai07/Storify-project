@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="grid md:grid-cols-4 gap-4 mb-6">
+  <div class="p-5 rounded-3xl bg-white/5 border border-white/10 glass">
+    <div class="text-slate-300 text-sm">Products</div>
+    <div class="text-3xl font-bold mt-1">{{ stats.products }}</div>
+    <div class="text-xs text-slate-400 mt-2">Total items in inventory</div>
+  </div>
+
+  <div class="p-5 rounded-3xl bg-white/5 border border-white/10 glass">
+    <div class="text-slate-300 text-sm">Customers</div>
+    <div class="text-3xl font-bold mt-1">{{ stats.customers }}</div>
+    <div class="text-xs text-slate-400 mt-2">Saved customer profiles</div>
+  </div>
+
+  <div class="p-5 rounded-3xl bg-white/5 border border-white/10 glass">
+    <div class="text-slate-300 text-sm">Bills Today</div>
+    <div class="text-3xl font-bold mt-1">{{ stats.bills_today }}</div>
+    <div class="text-xs text-slate-400 mt-2">Total invoices created</div>
+  </div>
+
+  <div class="p-5 rounded-3xl bg-white/5 border border-white/10 glass">
+    <div class="text-slate-300 text-sm">Sales Today</div>
+    <div class="text-3xl font-bold mt-1">₹ {{ stats.sales_today }}</div>
+    <div class="text-xs text-slate-400 mt-2">Revenue for today</div>
+  </div>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-6">
+  <div class="lg:col-span-2 p-6 rounded-3xl bg-white/5 border border-white/10 glass">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-lg font-semibold">Sales Trend</h2>
+        <p class="text-xs text-slate-400">Last 7 days performance</p>
+      </div>
+      <div class="px-4 py-2 rounded-2xl bg-indigo-500/20 border border-indigo-500/30">
+        <div class="text-xs text-slate-300">Prediction (next day)</div>
+        <div class="text-lg font-bold">₹ {{ predicted_next_day }}</div>
+      </div>
+    </div>
+    <div class="p-3 rounded-3xl bg-black/20 border border-white/10">
+      <canvas id="salesChart"></canvas>
+    </div>
+  </div>
+
+  <div class="p-6 rounded-3xl bg-white/5 border border-white/10 glass">
+    <div class="flex items-center justify-between mb-4">
+      <div>
+        <h2 class="text-lg font-semibold">Low Stock</h2>
+        <p class="text-xs text-slate-400">Restock recommendations</p>
+      </div>
+      <span class="text-xs px-3 py-1 rounded-full bg-white/10 border border-white/10">Auto Alert</span>
+    </div>
+
+    {% if low_stock %}
+      <div class="space-y-3">
+        {% for p in low_stock %}
+          <div class="p-4 rounded-3xl bg-rose-500/10 border border-rose-500/20">
+            <div class="font-semibold">{{ p.name }}</div>
+            <div class="text-sm text-slate-200">
+              Stock: <b>{{ p.stock_qty }}</b> <span class="text-slate-400">(threshold {{ p.low_stock_threshold }})</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="p-4 rounded-3xl bg-emerald-500/10 border border-emerald-500/20">
+        All good ✅
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  const labels = {{ labels|safe }};
+  const totals = {{ totals|safe }};
+  new Chart(document.getElementById("salesChart"), {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{ label: "Sales (₹)", data: totals, tension: 0.35 }]
+    },
+    options: {
+      plugins: { legend: { display: true } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { grid: { color: "rgba(255,255,255,0.08)" } }
+      }
+    }
+  });
+</script>
+{% endblock %}

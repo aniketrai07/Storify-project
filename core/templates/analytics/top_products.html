@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-6 rounded-3xl bg-white/5 border border-white/10 glass">
+  <h2 class="text-xl font-semibold mb-4">Top Selling Products</h2>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left">
+      <thead class="text-slate-300">
+        <tr>
+          <th class="py-2">Product</th>
+          <th>Total Qty Sold</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in data %}
+        <tr class="border-t border-white/10">
+          <td class="py-2">{{ row.product__name }}</td>
+          <td>{{ row.total_qty }}</td>
+        </tr>
+        {% empty %}
+        <tr><td class="py-4 text-slate-300" colspan="2">No sales yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="p-6 rounded-3xl bg-white/5 border border-white/10 max-w-xl">
+  <h2 class="text-xl font-semibold mb-4">Add Category</h2>
+
+  <form method="post" class="space-y-3">
+    {% csrf_token %}
+    <input name="name" placeholder="Category name"
+      class="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-white/10"/>
+
+    <button class="px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 font-semibold">
+      Save
+    </button>
+    <a class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15"
+       href="{% url 'category_list' %}">Back</a>
+  </form>
+</div>
+{% endblock %}
