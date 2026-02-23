@@ -102,23 +102,42 @@ storify/
 │
 ├── manage.py
 ├── requirements.txt
+
+
+Requirements:
+asgiref==3.11.1
+charset-normalizer==3.4.4
+Django==5.2.11
+pillow==12.1.1
+reportlab==4.4.10
+sqlparse==0.5.5
+typing_extensions==4.15.0
+tzdata==2025.3
+
+
+
+
 ⚙️ Installation Guide
 1️⃣ Clone the Project
 git clone <your-repo-link>
 cd storify
+
 2️⃣ Create Virtual Environment
 Windows:
+
 python -m venv venv
 venv\Scripts\activate
-Mac/Linux:
-python3 -m venv venv
-source venv/bin/activate
+
 3️⃣ Install Dependencies
 pip install -r requirements.txt
+
+
 4️⃣ Run Migrations
 python manage.py migrate
+
 5️⃣ Create Admin User
 python manage.py createsuperuser
+
 6️⃣ Run Server
 python manage.py runserver
 
